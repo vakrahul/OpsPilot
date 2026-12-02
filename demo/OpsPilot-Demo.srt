@@ -1,0 +1,27 @@
+1
+00:00:03,047 --> 00:00:30,383
+Welcome to OpsPilot, an autonomous enterprise ticket and workflow agent engineered for Forward Deployed Enterprise deployments. IT helpdesks and finance ops teams drown in repetitive access requests and spend approvals scattered across Slack, Jira, and internal databases. OpsPilot connects all three systems through dedicated Model Context Protocol servers orchestrated by a compiled LangGraph state machine, complete with tamper-evident SHA-256 audit logging.
+
+2
+00:00:31,015 --> 00:00:52,207
+Here is OpsPilot Mission Control. Across the header, three independent MCP JSON-RPC 2.0 servers — mcp-slack, mcp-jira, and mcp-sql — run live. Clicking any server probes its real JSON-RPC initialize and tool discovery endpoints, exposing strongly typed enterprise actions directly to our LangGraph agent.
+
+3
+00:00:52,953 --> 00:01:19,425
+First, let's dispatch a standard level-one IT request for GitHub read access. Watch the LangGraph state machine light up: Intake Triage classifies the ticket, SQL Enrich verifies the employee's department and manager, Jira Sync creates a tracked OPS ticket, and the Policy Gate routes low-risk L1 requests directly to Autonomous Execute — granting access in SQL, resolving Jira, posting in Slack, and sealing the audit chain in milliseconds.
+
+4
+00:01:20,250 --> 00:01:39,666
+Now let's submit a forty-eight hundred dollar Datadog annual upgrade — well above our fifteen hundred dollar autonomous spend cap. OpsPilot verifies remaining Q4 department budget in SQL, opens the Jira ticket in In-Review status, and deliberately halts execution, posting an interactive approval card straight into the Slack ops-approvals channel.
+
+5
+00:01:40,500 --> 00:01:57,780
+When the Finance VP clicks Approve directly inside Slack, OpsPilot resumes the paused LangGraph workflow. It commits the expense against the department's live SQL budget — updating the remaining balance immediately — transitions the Jira ticket to Resolved with full agent comments, and notifies the requester.
+
+6
+00:01:58,609 --> 00:02:19,177
+Enterprise governance goes even deeper. Inside our mcp-sql console, testing a destructive DROP TABLE statement is deterministically blocked at the MCP boundary and recorded as a security event. Switching to the SHA-256 Audit Ledger and clicking Verify Hash Chain confirms cryptographic continuity across every single tool invocation.
+
+7
+00:02:20,109 --> 00:02:30,021
+That is OpsPilot — end-to-end L1 IT and Finance automation across Slack, Jira, and SQL, with LangGraph precision and compliance-grade auditability.

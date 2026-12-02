@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpsPilot — Autonomous Enterprise Ticket &amp; Workflow Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Architectural Background Grid & Ambient Aura -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-aura" aria-hidden="true"></div>
+
+  <!-- Top Mission Control Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L20.23 7.25V16.75L12 21.5L3.77 16.75V7.25L12 2.5Z" stroke="url(#opGrad)" stroke-width="1.8" fill="rgba(99,102,241,0.14)"/>
+            <circle cx="12" cy="12" r="2.8" fill="url(#opCore)"/>
+            <path d="M12 6V9.2M12 14.8V18M6.8 9L9.5 10.6M14.5 13.4L17.2 15M17.2 9L14.5 10.6M9.5 13.4L6.8 15" stroke="#A5B4FC" stroke-width="1.35" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="opGrad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818CF8"/>
+                <stop offset="0.55" stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#34D399"/>
+              </linearGradient>
+              <linearGradient id="opCore" x1="9" y1="9" x2="15" y2="15" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C7D2FE"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <span class="brand-name">OpsPilot</span>
+            <span class="brand-pill">MISSION CONTROL</span>
+          </div>
+          <div class="brand-sub">Autonomous Enterprise IT &amp; Finance Agent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live MCP JSON-RPC 2.0 Server Mesh -->
+    <nav class="mcp-mesh" aria-label="MCP Server Mesh">
+      <span class="mesh-label mono">MCP 2.0</span>
+      <button type="button" class="mcp-pill" data-mcp="slack" title="Probe live POST /mcp/slack JSON-RPC 2.0 server">
+        <span class="beacon emerald"></span>
+        <span class="mono">mcp-slack</span>
+        <span class="pill-count mono">4</span>
+      </button>
+      <button type="button" class="mcp-pill" data-mcp="jira" title="Probe live POST /mcp/jira JSON-RPC 2.0 server">
+        <span class="beacon emerald"></span>
+        <span class="mono">mcp-jira</span>
+        <span class="pill-count mono">4</span>
+      </button>
+      <button type="button" class="mcp-pill" data-mcp="sql" title="Probe live POST /mcp/sql JSON-RPC 2.0 server">
+        <span class="beacon emerald"></span>
+        <span class="mono">mcp-sql</span>
+        <span class="pill-count mono">5</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="engine-chip" id="engineBadge" title="Compiled LangGraph StateGraph Engine">
+        <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>LangGraph</span>
+        <span class="chip-sep"></span>
+        <span class="mono chip-provider" id="llmProviderLabel">deterministic</span>
+      </div>
+
+      <button type="button" class="audit-shield verified" id="auditVerifyTopBtn" title="Run cryptographic SHA-256 chain verification">
+        <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span id="auditBadgeText">SHA-256 VERIFIED</span>
+      </button>
+
+      <button type="button" class="btn-icon-ghost" id="resetDemoBtn" title="Reset workspace to clean baseline enterprise seed">
+        <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Row 1: Executive KPI Telemetry Strip -->
+    <section class="kpi-strip" aria-label="Operational Telemetry">
+      <article class="kpi-card kpi-indigo">
+        <div class="kpi-top">
+          <span class="kpi-label">Tickets Automated</span>
+          <span class="kpi-icon indigo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value tabular" id="kpiTickets">0</span>
+          <span class="kpi-pill indigo" id="kpiAwaitingChip">0 awaiting HITL</span>
+        </div>
+        <div class="kpi-foot">
+          <span class="kpi-sub" id="kpiTicketsSub">Compiled LangGraph executions</span>
+          <div class="mini-split-bar" title="Completed vs Awaiting HITL">
+            <div class="mini-split-fill emerald" id="kpiSplitCompleted" style="width:100%"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-emerald">
+        <div class="kpi-top">
+          <span class="kpi-label">Avg Resolution Latency</span>
+          <span class="kpi-icon emerald">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value mono tabular" id="kpiLatency">0<span class="kpi-unit">ms</span></span>
+          <span class="kpi-pill emerald">Sub-second SLA</span>
+        </div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">Multi-MCP SQL + Jira + Slack trace</span>
+          <svg class="sparkline" width="64" height="18" viewBox="0 0 64 18" fill="none" aria-hidden="true">
+            <path d="M2 14 L12 11 L22 13 L32 7 L42 9 L52 4 L62 6" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="62" cy="6" r="2" fill="#34D399"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-amber">
+        <div class="kpi-top">
+          <span class="kpi-label">Q4 Budget Guarded</span>
+          <span class="kpi-icon amber">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value mono tabular" id="kpiBudgetGuarded">$0</span>
+          <span class="kpi-pill amber" id="kpiBudgetLimitChip">Auto &le; $1,500</span>
+        </div>
+        <div class="kpi-foot">
+          <span class="kpi-sub tabular" id="kpiBudgetRemainingSub">Remaining Q4 pool: $0</span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-violet">
+        <div class="kpi-top">
+          <span class="kpi-label">Immutable Audit Ledger</span>
+          <span class="kpi-icon violet">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value mono tabular" id="kpiAuditEvents">0</span>
+          <button type="button" class="kpi-pill emerald mono hash-copy-btn" id="kpiHashPrefix" title="Click to copy full SHA-256 tip hash">sha256:000000</button>
+        </div>
+        <div class="kpi-foot">
+          <span class="kpi-sub">Cryptographic SHA-256 hash chain</span>
+          <span class="chain-ok-dot mono">INTACT</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Command Composer + Interactive LangGraph State Machine -->
+    <section class="command-grid">
+      <!-- Left: Quick Ticket Simulator + Natural Language Composer -->
+      <div class="panel composer-panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-title-row">
+              <h2 class="panel-title">Enterprise Request Simulator</h2>
+              <span class="micro-badge mono" id="dbBackendTag">SQLITE</span>
+            </div>
+            <p class="panel-subtitle">Launch 1-click IT &amp; Finance workflows or compose a free-form request</p>
+          </div>
+        </div>
+
+        <div class="presets-grid" id="presetsGrid">
+          <!-- Populated from /api/workspace presets -->
+        </div>
+
+        <!-- Edge-case quick policy probes -->
+        <div class="edge-probes">
+          <span class="edge-probes-label">Guardrail Tests:</span>
+          <button type="button" class="probe-chip" id="probeOverBudget">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Over-Budget Auto-Deny ($2.5K Mktg)
+          </button>
+          <button type="button" class="probe-chip" id="probePolicyBlock">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Zero-Trust Policy Block (Disable MFA)
+          </button>
+        </div>
+
+        <form id="ticketForm" class="composer-form">
+          <div class="composer-controls">
+            <div class="field-group">
+              <label for="requesterSelect">Requester (HR SQL Directory)</label>
+              <select id="requesterSelect"></select>
+            </div>
+            <div class="field-group">
+              <label for="channelSelect">Source Slack Channel</label>
+              <select id="channelSelect">
+                <option value="#it-helpdesk">#it-helpdesk</option>
+                <option value="#finance-ops">#finance-ops</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="requestInput">Natural Language Ticket Request</label>
+              <span class="kbd-hint mono">Ctrl+Enter to dispatch</span>
+            </div>
+            <textarea
+              id="requestInput"
+              rows="2"
+              placeholder="e.g., Requesting $1,200 Figma Enterprise seats for Product team, or Grant Maya Lin Staging Kubernetes Viewer access..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="composer-footer">
+            <div class="policy-footnote">
+              <span class="dot-inline emerald"></span>
+              <span>SQL HR + Budget Enrich &bull; Jira Sync &bull; Slack HITL &bull; SHA-256 Seal</span>
+            </div>
+            <button type="submit" class="btn-primary" id="submitTicketBtn">
+              <svg class="ic btn-spinner-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span class="btn-label">Dispatch to LangGraph</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Connected SVG + HTML Interactive LangGraph StateGraph Diagram -->
+      <div class="panel graph-panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-title-row">
+              <h2 class="panel-title">LangGraph Autonomous State Machine</h2>
+              <span class="status-pill neutral" id="activeRunStatus">READY</span>
+            </div>
+            <p class="panel-subtitle">Live compiled <span class="mono">StateGraph</span> topology — click any node to inspect MCP calls &amp; state</p>
+          </div>
+          <div class="graph-header-controls">
+            <select id="runSelector" class="run-select mono" aria-label="Select workflow run">
+              <option value="">Trigger a scenario to trace execution</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Precision Dual-Layer DAG Canvas (SVG Edges + Interactive Node Layer) -->
+        <div class="dag-stage" id="dagStage">
+          <svg class="dag-edges-svg" id="dagEdgesSvg" viewBox="0 0 860 220" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="arr-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="rgba(148,163,184,0.32)" />
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34D399" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FBBF24" />
+              </marker>
+              <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FB7185" />
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#818CF8" />
+              </marker>
+            </defs>
+            <!-- Edges are dynamically computed from live node bounding boxes in app.js -->
+          </svg>
+
+          <!-- Top Pipeline Row (Nodes 1 -> 4) -->
+          <div class="dag-row dag-row-top">
+            <button type="button" class="g-node" data-node="triage_intake">
+              <div class="g-node-top">
+                <span class="g-dot"></span>
+                <span class="g-step mono">01</span>
+                <span class="g-ms mono">—</span>
+              </div>
+              <div class="g-title">Intake Triage</div>
+              <div class="g-meta mono">LLM / NLP &bull; mcp-slack</div>
+            </button>
+
+            <button type="button" class="g-node" data-node="sql_context_enrichment">
+              <div class="g-node-top">
+                <span class="g-dot"></span>
+                <span class="g-step mono">02</span>
+                <span class="g-ms mono">—</span>
+              </div>
+              <div class="g-title">SQL Enrichment</div>
+              <div class="g-meta mono">mcp-sql &bull; HR + Budget</div>
+            </button>
+
+            <button type="button" class="g-node" data-node="jira_intake_sync">
+              <div class="g-node-top">
+                <span class="g-dot"></span>
+                <span class="g-step mono">03</span>
+                <span class="g-ms mono">—</span>
+              </div>
+              <div class="g-title">Jira Ticket Sync</div>
+              <div class="g-meta mono">mcp-jira &bull; OPS-xxx</div>
+            </button>
+
+            <button type="button" class="g-node g-node-gate" data-node="policy_router">
+              <div class="g-node-top">
+                <span class="g-dot"></span>
+                <span class="g-step mono">04</span>
+                <span class="g-ms mono">—</span>
+              </div>
+              <div class="g-title">Policy Router</div>
+              <div class="g-meta mono">Conditional Edge Gate</div>
+            </button>
+          </div>
+
+          <!-- Bottom Branch Row (5A Execute | 5B Slack HITL | 5C Auto Deny -> 6 Audit Seal) -->
+          <div class="dag-row dag-row-bottom">
+            <div class="dag-branch">
+              <span class="branch-tag emerald">L1 Auto / Approved</span>
+              <button type="button" class="g-node" data-node="autonomous_execute">
+                <div class="g-node-top">
+                  <span class="g-dot"></span>
+                  <span class="g-step mono">5A</span>
+                  <span class="g-ms mono">—</span>
+                </div>
+                <div class="g-title">Autonomous Execute</div>
+                <div class="g-meta mono">mcp-sql &bull; Jira RESOLVED</div>
+              </button>
+            </div>
+
+            <div class="dag-branch">
+              <span class="branch-tag amber">High-Risk HITL Gate</span>
+              <button type="button" class="g-node" data-node="request_human_approval">
+                <div class="g-node-top">
+                  <span class="g-dot"></span>
+                  <span class="g-step mono">5B</span>
+                  <span class="g-ms mono">—</span>
+                </div>
+                <div class="g-title">Slack HITL Card</div>
+                <div class="g-meta mono">#ops-approvals Pause</div>
+              </button>
+            </div>
+
+            <div class="dag-branch">
+              <span class="branch-tag rose">Policy / Human Deny</span>
+              <button type="button" class="g-node" data-node="auto_deny">
+                <div class="g-node-top">
+                  <span class="g-dot"></span>
+                  <span class="g-step mono">5C</span>
+                  <span class="g-ms mono">—</span>
+                </div>
+                <div class="g-title">Deny &amp; Notify</div>
+                <div class="g-meta mono">Jira REJECTED &bull; Slack</div>
+              </button>
+            </div>
+
+            <div class="dag-branch">
+              <span class="branch-tag violet">Cryptographic Seal</span>
+              <button type="button" class="g-node" data-node="seal_audit">
+                <div class="g-node-top">
+                  <span class="g-dot"></span>
+                  <span class="g-step mono">06</span>
+                  <span class="g-ms mono">—</span>
+                </div>
+                <div class="g-title">Audit Chain Seal</div>
+                <div class="g-meta mono">SHA-256 Verified</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Syntax-Highlighted Step Payload Inspector -->
+        <div class="inspector-box">
+          <div class="inspector-bar">
+            <div class="inspector-left">
+              <span class="inspector-dot"></span>
+              <span class="mono inspector-node-name" id="inspectorNodeName">Step Payload Inspector</span>
+              <span class="inspector-summary" id="inspectorSummary">Dispatch any scenario to inspect real-time LangGraph state transitions.</span>
+            </div>
+            <div class="inspector-right">
+              <div class="inspector-mcp-tags" id="inspectorMcpTags"></div>
+              <button type="button" class="copy-mini-btn mono" id="copyInspectorBtn" title="Copy JSON payload">Copy</button>
+            </div>
+          </div>
+          <pre class="inspector-json mono" id="inspectorJson"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: 3-Column Enterprise Workspace -->
+    <section class="workspace-grid">
+      <!-- Column 1: Slack Enterprise Simulator -->
+      <div class="panel workspace-col">
+        <div class="panel-header compact">
+          <div class="panel-heading">
+            <div class="panel-title-row">
+              <span class="sys-icon slack-ic" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="4" y1="9" x2="20" y2="9"></line>
+                  <line x1="4" y1="15" x2="20" y2="15"></line>
+                  <line x1="10" y1="3" x2="8" y2="21"></line>
+                  <line x1="16" y1="3" x2="14" y2="21"></line>
+                </svg>
+              </span>
+              <h2 class="panel-title">Slack Enterprise Workspace</h2>
+            </div>
+            <p class="panel-subtitle" id="slackChannelTopic">Interactive Block Kit HITL approval queue</p>
+          </div>
+          <span class="micro-badge mono">mcp-slack</span>
+        </div>
+
+        <div class="segmented-tabs" id="slackChannelTabs">
+          <button type="button" class="seg-btn active" data-channel="#ops-approvals">
+            <span>#ops-approvals</span>
+            <span class="count-pill amber" id="pendingApprovalsBadge" style="display:none;">0</span>
+          </button>
+          <button type="button" class="seg-btn" data-channel="#it-helpdesk">#it-helpdesk</button>
+          <button type="button" class="seg-btn" data-channel="#finance-ops">#finance-ops</button>
+        </div>
+
+        <div class="feed-scroll slack-feed" id="slackFeed"></div>
+      </div>
+
+      <!-- Column 2: Live Jira Board -->
+      <div class="panel workspace-col">
+        <div class="panel-header compact">
+          <div class="panel-heading">
+            <div class="panel-title-row">
+              <span class="sys-icon jira-ic" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </span>
+              <h2 class="panel-title">Jira ITSM Board <span class="mono muted-key">OPS</span></h2>
+            </div>
+            <p class="panel-subtitle">Click any issue to focus its LangGraph trace</p>
+          </div>
+          <span class="micro-badge mono">mcp-jira</span>
+        </div>
+
+        <div class="segmented-tabs" id="jiraFilterBar">
+          <button type="button" class="seg-btn active" data-status="ALL">All <span class="tab-mini-count mono" id="jiraCountAll">0</span></button>
+          <button type="button" class="seg-btn" data-status="IN_REVIEW">In Review <span class="tab-mini-count mono" id="jiraCountReview">0</span></button>
+          <button type="button" class="seg-btn" data-status="RESOLVED">Resolved <span class="tab-mini-count mono" id="jiraCountResolved">0</span></button>
+          <button type="button" class="seg-btn" data-status="REJECTED">Rejected <span class="tab-mini-count mono" id="jiraCountRejected">0</span></button>
+        </div>
+
+        <div class="feed-scroll jira-feed" id="jiraFeed"></div>
+      </div>
+
+      <!-- Column 3: Internal SQL Database & SHA-256 Audit Console -->
+      <div class="panel workspace-col">
+        <div class="panel-header compact">
+          <div class="panel-heading">
+            <div class="panel-title-row">
+              <span class="sys-icon sql-ic" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <h2 class="panel-title">Enterprise SQL &amp; Audit</h2>
+            </div>
+            <p class="panel-subtitle">Live Q4 budgets, IAM grants, MCP SQL guard &amp; SHA-256 chain</p>
+          </div>
+          <span class="micro-badge mono">mcp-sql</span>
+        </div>
+
+        <div class="segmented-tabs" id="sqlAuditTabs">
+          <button type="button" class="seg-btn active" data-tab="budgets">Budgets</button>
+          <button type="button" class="seg-btn" data-tab="records">Grants &amp; POs</button>
+          <button type="button" class="seg-btn" data-tab="mcp">MCP / SQL</button>
+          <button type="button" class="seg-btn" data-tab="audit">SHA-256</button>
+        </div>
+
+        <!-- Tab 1: Live Department Budgets -->
+        <div class="tab-pane active feed-scroll" id="pane-budgets"></div>
+
+        <!-- Tab 2: Provisioned IAM Grants & Finance POs -->
+        <div class="tab-pane feed-scroll" id="pane-records"></div>
+
+        <!-- Tab 3: MCP JSON-RPC & Read-Only SQL Guard Playground -->
+        <div class="tab-pane feed-scroll" id="pane-mcp">
+          <div class="sql-terminal">
+            <div class="sql-terminal-bar">
+              <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="mono sql-term-title">mcp-sql :: sql.query_readonly</span>
+              <div class="sql-quick-btns">
+                <button type="button" class="mini-chip" id="sqlSampleSafe">Budgets</button>
+                <button type="button" class="mini-chip" id="sqlSampleGrants">Grants</button>
+                <button type="button" class="mini-chip danger" id="sqlSampleInject">DROP Test</button>
+              </div>
+            </div>
+            <div class="sql-input-row">
+              <input
+                type="text"
+                id="sqlQueryInput"
+                class="mono"
+                value="SELECT department, cost_center, spent_usd, remaining_usd FROM department_budgets ORDER BY remaining_usd DESC"
+              />
+              <button type="button" class="btn-secondary btn-sm" id="runSqlBtn">Run</button>
+            </div>
+            <div class="sql-output-area" id="sqlResultBox">
+              <div class="sql-placeholder mono">Execute a read-only SELECT or click "DROP Test" to trigger the MCP SQL DDL/DML security guard.</div>
+            </div>
+          </div>
+
+          <div class="section-divider-label">Live MCP JSON-RPC Call Stream</div>
+          <div id="mcpTraceList" class="mcp-trace-list"></div>
+        </div>
+
+        <!-- Tab 4: Tamper-Evident SHA-256 Audit Ledger -->
+        <div class="tab-pane feed-scroll" id="pane-audit">
+          <div class="audit-toolbar">
+            <div class="audit-status-summary" id="auditChainBanner">
+              <span class="beacon emerald"></span>
+              <span class="mono">SHA-256 INTACT</span>
+            </div>
+            <div class="audit-actions">
+              <button type="button" class="btn-secondary btn-sm" id="verifyChainBtn">Verify Chain</button>
+              <a href="/api/audit/export" class="btn-icon-ghost btn-sm" download="ops-pilot-audit-ledger.json">Export</a>
+            </div>
+          </div>
+          <div id="auditLogList" class="audit-chain-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live MCP Server Protocol Inspector Modal -->
+  <div class="modal-backdrop" id="mcpModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mcpModalTitle">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title-row">
+            <span class="beacon emerald"></span>
+            <h3 class="mono" id="mcpModalTitle">mcp-slack</h3>
+            <span class="micro-badge mono">JSON-RPC 2.0</span>
+          </div>
+          <p class="panel-subtitle" id="mcpModalSub">Live protocol handshake (<span class="mono">initialize</span> &amp; <span class="mono">tools/list</span>)</p>
+        </div>
+        <button type="button" class="btn-icon-ghost btn-sm" id="closeMcpModal">Esc / Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="mono modal-endpoint" id="mcpModalEndpoint">POST /mcp/slack</div>
+        <pre class="inspector-json mono modal-pre" id="mcpModalContent"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
