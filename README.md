@@ -2,6 +2,10 @@
 
 **OpsPilot** is an agentic enterprise IT & Finance automation platform powered by a compiled **LangGraph `StateGraph`** workflow engine, **3 real Model Context Protocol (MCP) JSON-RPC 2.0 servers** (`mcp-slack`, `mcp-jira`, `mcp-sql`), PostgreSQL/SQLite persistence, and a **tamper-evident SHA-256 hash-chained audit ledger**.
 
+![OpsPilot Mission Control](demo/02-opspilot-thumb.png)
+
+> **Narrated Demo Walkthrough:** Watch [`demo/OpsPilot-Demo.mp4`](demo/OpsPilot-Demo.mp4) (`2m 32s`, 1440×900 with voiceover) · Subtitles: [`demo/OpsPilot-Demo.srt`](demo/OpsPilot-Demo.srt) · Transcript: [`demo/OpsPilot-Demo-script.txt`](demo/OpsPilot-Demo-script.txt)
+
 ---
 
 ## Architecture Overview
